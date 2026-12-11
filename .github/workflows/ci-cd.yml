@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-push:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,7 +23,7 @@ jobs:
           tags: tag:ci
 
       - name: Test Deployment VM Connection
-        run:  tailscale ping --until-direct=false --c 3 100.119.23.4
+        run: tailscale ping --until-direct=false --c 3 100.119.23.4
 
       - name: Test SSH Connection
         run: nc -vz 100.119.23.4 22
@@ -43,3 +43,26 @@ jobs:
           context: .
           push: true
           tags: aqsayasmin728/ecommerce-react:latest
+
+      - name: Setup SSH Key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Add Deployment VM to Known Hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H 100.119.23.4 >> ~/.ssh/known_hosts
+
+      - name: Deploy to Deployment VM
+        run: |
+          ssh aqsa@100.119.23.4 '
+            set -e
+            docker pull aqsayasmin728/ecommerce-react:latest
+            docker rm -f ecommerce-production || true
+            docker run -d \
+              --name ecommerce-production \
+              --restart unless-stopped \
+              -p 8084:80 \
+              aqsayasmin728/ecommerce-react:latest
+          '
