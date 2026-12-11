@@ -25,6 +25,9 @@ jobs:
       - name: Test Deployment VM Connection
         run:  tailscale ping --until-direct=false --c 3 100.119.23.4
 
+      - name: Test SSH Connection
+        run: nc -vz 100.119.23.4 22
+
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
