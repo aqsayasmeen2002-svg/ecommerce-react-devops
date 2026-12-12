@@ -47,6 +47,7 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-12">
+        <h1>deployment testing</h1>
         <h2 className="mb-6 text-center text-2xl font-bold text-heading">{t('about.valuesTitle')}</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           {VALUES.map((v) => (
