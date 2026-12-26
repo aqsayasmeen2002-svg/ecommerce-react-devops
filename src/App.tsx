@@ -47,7 +47,7 @@ export default function App() {
 
   useEffect(() => {
     applyTheme()
-    document.title = 'Loja — E-commerce Template'
+    document.title = 'THE AQSA YASMEEN STORE'
   }, [applyTheme])
 
   return (
